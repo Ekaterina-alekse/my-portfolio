@@ -545,6 +545,11 @@ img {
     text-decoration: underline;
 }
 
+.project-card--hidden {
+    display: none !important;
+}
+
+
 .projects-all {
     margin-top: var(--space-5);
     text-align: center;

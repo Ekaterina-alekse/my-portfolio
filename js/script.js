@@ -148,7 +148,26 @@ function initTypingEffect() {
 }
 
 /* ------------------------------------------------------------
-   6. Валидация и отправка формы (Formspree, без перезагрузки)
+   6. Кнопка Показать еще
+   ------------------------------------------------------------ */
+document.addEventListener('DOMContentLoaded', () => {
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      const hiddenCards = document.querySelectorAll('.project-card--hidden');
+      const cardsToShow = Array.from(hiddenCards).slice(0, 6);
+      cardsToShow.forEach(card => {
+        card.classList.remove('project-card--hidden');
+      });
+      if (hiddenCards.length <= 6) {
+        loadMoreBtn.style.display = 'none';
+      }
+    });
+  }
+});
+
+/* ------------------------------------------------------------
+   7. Валидация и отправка формы (Formspree, без перезагрузки)
    ------------------------------------------------------------ */
 function initFormValidation() {
   const form = document.getElementById('contactForm');
@@ -226,9 +245,10 @@ function initFormValidation() {
 }
 
 /* ------------------------------------------------------------
-   7. Актуальный год в футере
+   8. Актуальный год в футере
    ------------------------------------------------------------ */
 function initFooterYear() {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
+
